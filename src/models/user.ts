@@ -1,14 +1,19 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema, type Number } from 'mongoose';
 import baseModelSchema from './BaseEntity.js';
 import type { IBaseEntity } from './BaseEntity.js';
 
 export interface IUser extends IBaseEntity {
-  name: string;
+  username: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: Number;
   email: string;
 }
 
 const userSchema = new Schema<IUser>({
-  name: { type: String, required: true },
+  firstName: { type: String, required: true },
+  lastName: { type: String, required: true },
+  phoneNumber: { type: Number, required: true },
   email: { type: String, required: true, unique: true },
 });
 
