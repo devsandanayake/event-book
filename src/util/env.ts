@@ -8,6 +8,7 @@ const env = cleanEnv(process.env, {
   TOKEN_SECRET: str(),
   NODE_ENV: str({ default: 'development' }),
   MONGODB_URI: str({ default: 'mongodb+srv://dev:root%40123@mernapp.zwstxds.mongodb.net/stadiumapp?retryWrites=true&w=majority&appName=mernApp' }),
+  JWT_SECRET: str(),
 });
 
 export default env;
